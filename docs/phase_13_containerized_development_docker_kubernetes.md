@@ -227,16 +227,7 @@ data:
   APP_NAME: "Smart Waste Management System"
   LOG_LEVEL: "INFO"
   RATE_LIMIT_REQUESTS: "200"
----
-apiVersion: v1
-kind: Secret
-metadata:
-  name: backend-secrets
-  namespace: smart-waste
-type: Opaque
-data:
-  SECRET_KEY: c3VwZXJfc2VjcmV0X2tleV9mb3JfcHJvZHVjdGlvbg==
-  HMAC_SECRET: aG1hY19zZWNyZXRfZGV2aWNlX2tleQ==
+# Provide backend-secrets separately through a secret manager.
 ---
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
@@ -294,7 +285,7 @@ namespace/smart-waste created
 deployment.apps/smart-waste-backend created
 service/backend-service created
 configmap/backend-config created
-secret/backend-secrets created
+
 networkpolicy.networking.k8s.io/backend-network-policy created
 
 $ kubectl get all,configmap,secret,networkpolicy -n smart-waste

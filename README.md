@@ -549,10 +549,10 @@ pip install -r backend/requirements.txt
 ```
 
 ### 4. Configure Environment Variables
-Create a `.env` file in the repository root directory:
+Create a local `.env` file in the repository root. Fill the two empty fields with independent random values before starting the service. Keep this file out of Git.
 ```env
-SECRET_KEY=94a123f890b2345c678d901e234f567a890b123c456d789e012f345a678b901c
-HMAC_SECRET=c89f012e345a678b901c234d567e890f123a456b789c012d345e678f901a234b
+SECRET_KEY=
+HMAC_SECRET=
 DATABASE_URL=sqlite:///./waste_management.db
 GEMINI_API_KEY=your_gemini_api_key_here
 GEMINI_MODEL=gemini-3.1-flash-lite
