@@ -1,5 +1,33 @@
 # ♻️ EcoSmart / SmartWaste Secure: Zero-Trust Autonomous Waste Management & Logistics Platform
 
+## Local dashboard walkthrough
+
+EcoSmart pairs a static Leaflet and Chart.js dashboard with a FastAPI application. For the simplest local setup, serve the dashboard and API from one process. Use a fresh Python 3.11 virtual environment from the repository root.
+
+```sh
+cd backend
+python -m pip install -r requirements.txt
+python -m uvicorn app.main:app --host 127.0.0.1 --port 8001
+```
+
+Open [the dashboard](http://127.0.0.1:8001/) and [the API schema](http://127.0.0.1:8001/docs). The page loads external libraries and map tiles. Without network access, maps or charts may be unavailable. Use synthetic records and keep this coursework environment local.
+
+```mermaid
+flowchart LR
+    Browser --> Static[StaticFiles at root]
+    Static --> UI[frontend/index.html and app.js]
+    UI --> B[Bin and route endpoints]
+    UI --> D[Device and sensor endpoints]
+    B --> API[FastAPI handlers]
+    D --> API
+```
+
+[The server](backend/app/main.py) mounts the frontend after registering its API endpoints. [The client](frontend/app.js) selects the same origin on port 8001. For container deployments, supply distinct random values for SECRET_KEY and HMAC_SECRET through your local environment. Compose requires both. For Kubernetes, provision an Opaque Secret named backend-secrets in the smart-waste namespace with the same two key names through your secret manager. The manifests no longer include inline values.
+
+The coursework artifacts and optional integrations below are separate from this dashboard walkthrough.
+
+---
+
 [![Secure CI/CD Pipeline](https://github.com/YeshwanthRajSelvaraj/SSE-END/actions/workflows/ci-cd.yml/badge.svg)](https://github.com/YeshwanthRajSelvaraj/SSE-END/actions/workflows/ci-cd.yml)
 [![Repository Visibility](https://img.shields.io/badge/Visibility-Public-brightgreen.svg)](https://github.com/YeshwanthRajSelvaraj/SSE-END)
 [![Academic Capstone](https://img.shields.io/badge/Course-24CYS401%20SSE-blue.svg)](reports/SmartWaste_Secure_Full_Phase1-16_Capstone_Report.pdf)
@@ -536,7 +564,7 @@ GEMINI_MODEL=gemini-3.1-flash-lite
 python scripts/seed_all_logins.py
 
 # Launch FastAPI ASGI Application Server
-uvicorn backend.app.main:app --host 127.0.0.1 --port 8001 --reload
+python -m uvicorn app.main:app --app-dir backend --host 127.0.0.1 --port 8001 --reload
 ```
 API Documentation will be live at: **`http://127.0.0.1:8001/docs`**.
 
