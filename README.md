@@ -668,3 +668,7 @@ SSE-END/
 * **Institution**: Amrita Vishwa Vidyapeetham
 * **Author / Project Lead**: Yeshwanth Raj Selvaraj ([@YeshwanthRajSelvaraj](https://github.com/YeshwanthRajSelvaraj))
 * **Standards Compliance**: OWASP Top 10 API Security Risks (2023), OWASP ASVS v4.0, NIST SP 800-207 Zero Trust Architecture.
+
+---
+
+If you find this project useful, please consider giving it a ⭐ star!
